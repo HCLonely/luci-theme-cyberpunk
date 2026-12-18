@@ -507,7 +507,7 @@
                     height: 100%;
                     overflow: hidden;
                     text-indent: 5000px;
-                    background-color: var(--white)
+                    background-color: currentColor;
                 }
             }
         }
@@ -628,6 +628,11 @@
         overflow: auto;
         font-size: 12px !important;
     }
+}
+
+// Services - DDNS-Go
+[data-page="admin-services-ddns-go"] em > span[style*="green"] {
+  color: var(--cp-green, #22c55e) !important;
 }
 
 // Services - TTY Daemon
@@ -865,6 +870,56 @@
     select#CORE_VERSION,
     select#RELEASE_BRANCH {
         width: auto;
+    }
+
+    // OpenClash sets explicit colors on nested button labels.
+    .oc .action-btn :is(.btn-text, .logo-text, .mihomo-link) {
+      color: inherit !important;
+    }
+
+    .oc .dashboard-btn,
+    .oc.cbi-button.cbi-button-reset:not(:disabled) {
+      background: #075e85 !important;
+      color: #fff !important;
+    }
+
+    .oc .announcement-banner {
+      background: linear-gradient(135deg, #524597, #075e85) !important;
+      color: #fff;
+    }
+
+    .oc .select-popup-status-bar,
+    .config-editor-loading {
+      background: var(--cp-surface-2, #121f33);
+      color: var(--cp-text, #e6f7ff);
+    }
+
+    .oc .select-popup-tip,
+    .oc .myip-footer a,
+    .oix-footer a {
+      opacity: 1;
+    }
+
+    .oc .myip-footer a,
+    .oix-footer a,
+    .oc .select-popup-tip a,
+    .oc .addr-proxy-static {
+      color: #74e5ff;
+    }
+
+    .oc .oc-option-text b {
+      color: #ffb5ec;
+    }
+
+    .cm-editor .cmt-log-timestamp {
+      color: #efbaff !important;
+    }
+
+    .oc .progress_bar_fill {
+      color: #fff;
+      --green-muted: #216746;
+      --peach-muted: #8d501f;
+      --pink-muted: #933451;
     }
 }
 

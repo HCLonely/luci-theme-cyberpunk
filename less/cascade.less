@@ -801,17 +801,13 @@ td>table>tbody>tr>td,
   }
 
   .cbi-dropdown {
-    .open {
-      color: var(--white);
-    }
-
     .more {
       display: block;
       width: 1px;
       height: 100%;
       overflow: hidden;
       text-indent: 5000px;
-      background-color: var(--white)
+      background-color: currentColor;
     }
   }
 }
@@ -1041,7 +1037,6 @@ td>table>tbody>tr>td,
   line-height: 1.25;
   display: table-cell;
   padding: .5rem 0;
-  opacity: .5;
   font-size: 0.75rem;
 
   abbr {
@@ -1159,7 +1154,8 @@ td>table>tbody>tr>td,
   vertical-align: middle;
   white-space: normal;
   word-wrap: break-word;
-  background-color: #f6f9fc;
+  background-color: var(--cp-bg-2, #0a0f1e);
+  color: var(--cp-text, #e6f7ff);
 }
 
 .cbi-rowstyle-1 {
@@ -1168,12 +1164,6 @@ td>table>tbody>tr>td,
 
 .cbi-rowstyle-2 {
   background-color: #eee;
-}
-
-.cbi-rowstyle-2 .cbi-button-up,
-.cbi-rowstyle-2 .cbi-button-down,
-body:not(.Interfaces) .cbi-rowstyle-2:first-child {
-  background-color: #fff !important;
 }
 
 .cbi-section-table .cbi-section-table-titles .cbi-section-table-cell {
@@ -1419,18 +1409,6 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
 
 .cbi-button-apply>ul.preview {
   display: none;
-
-  li {
-    color: #fff;
-  }
-
-}
-
-.cbi-button-apply>ul:first-child {
-  li {
-    color: #fff;
-  }
-
 }
 
 .cbi-dropdown>.open {
@@ -1525,10 +1503,6 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   margin-left: -0 !important;
   margin-top: 0.25rem;
   left: 0;
-
-  li {
-    color: #000;
-  }
 }
 
 
@@ -1584,7 +1558,7 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
 }
 
 .cbi-dropdown[open]>ul.dropdown>li[unselectable] {
-  opacity: .7;
+  opacity: 0.85;
 }
 
 .cbi-dropdown[open]>ul.dropdown>li>input.create-item-input:first-child:last-child {
@@ -1593,7 +1567,6 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
 
 .cbi-dropdown[disabled] {
   pointer-events: none;
-  opacity: .6;
 }
 
 .cbi-dropdown .zonebadge {
@@ -1716,7 +1689,7 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   ul {
     li {
       list-style-type: square;
-      color: #808080;
+      color: inherit;
     }
   }
 
@@ -1972,8 +1945,9 @@ td>.ifacebadge,
   display: block;
   padding: 2px;
   text-decoration: none;
-  border: thin solid #0f0;
-  background-color: #cfc;
+  border: thin solid #31895b;
+  background-color: #103827;
+  color: #b7ffd2;
 }
 
 .uci-change-list del,
@@ -1982,8 +1956,9 @@ td>.ifacebadge,
   display: block;
   padding: 2px;
   text-decoration: none;
-  border: thin solid #f00;
-  background-color: #fcc;
+  border: thin solid #bb4769;
+  background-color: #431a2a;
+  color: #ffcbda;
 }
 
 .uci-change-list var,
@@ -1992,8 +1967,9 @@ td>.ifacebadge,
   display: block;
   padding: 2px;
   text-decoration: none;
-  border: thin solid #ccc;
-  background-color: #eee;
+  border: thin solid #466284;
+  background-color: #19263d;
+  color: #e6f7ff;
 }
 
 .uci-change-list var ins,
@@ -2081,12 +2057,6 @@ td>.ifacebadge,
     .uci-change-list+.right {
       .btn {
         color: #333;
-      }
-
-      .cbi-dropdown ul:not(.dropdown) {
-        li {
-          color: #fff;
-        }
       }
 
       .cbi-button {
@@ -2245,7 +2215,8 @@ span[data-tooltip] .label {
   left: -10000px;
   box-shadow: 0 3px 9px rgba(50, 50, 9, 0), 3px 4px 8px rgba(94, 114, 228, 0.1);
   border-radius: 0.25rem;
-  background: #fff;
+  background: var(--cp-surface-2, #121f33);
+  color: var(--cp-text, #e6f7ff);
   white-space: pre;
   padding: 0.5rem;
   opacity: 0;
@@ -2262,7 +2233,6 @@ span[data-tooltip] .label {
 .zonebadge .cbi-tooltip {
   margin: -1.5rem 0 0 -.5rem;
   padding: .25rem;
-  background: inherit;
 }
 
 .zonebadge-empty {
@@ -2303,7 +2273,13 @@ span[data-tooltip] .label {
   cursor: pointer;
   background: rgba(18, 31, 51, 0.35);
   border: 1px solid rgba(150, 150, 160, 0.3);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--cp-text-soft, #9fb6c8);
+}
+
+.label.warning,
+.label.success,
+.label.danger {
+  color: #021018 !important;
 }
 
 label>input[type="checkbox"],
@@ -2403,7 +2379,7 @@ input[name="nslookup"] {
   top: -0.25rem;
   right: -0.25rem;
   content: attr(data-errors);
-  background-color: var(--red);
+  background-color: #bd1747;
   color: #fff;
   width: 0.875rem;
   height: 0.875rem;
@@ -2516,14 +2492,6 @@ pre.command-output {
     top: 2rem;
     left: 0.5rem;
   }
-}
-
-.cbi-dropdown.cbi-button-positive>ul>li[display="0"] {
-  color: #fff;
-}
-
-.cbi-dropdown[open]>ul.dropdown>li[selected] {
-  color: #000;
 }
 
 /* cyberpunk theme */

@@ -354,10 +354,11 @@ li {
 }
 ::selection {
   background-color: var(--primary);
-  color: var(--white);
+  color: #021018;
 }
 ::placeholder {
-  color: var(--lighter);
+  color: var(--cp-text-muted, #8ca6bb);
+  opacity: 1;
 }
 a:link,
 a:visited,
@@ -1867,16 +1868,13 @@ td > table > tbody > tr > td,
 .cbi-page-actions .cbi-button-link:first-child {
   float: left;
 }
-.cbi-page-actions .cbi-dropdown .open {
-  color: var(--white);
-}
 .cbi-page-actions .cbi-dropdown .more {
   display: block;
   width: 1px;
   height: 100%;
   overflow: hidden;
   text-indent: 5000px;
-  background-color: var(--white);
+  background-color: currentColor;
 }
 .a-to-btn {
   text-decoration: none;
@@ -2064,7 +2062,6 @@ td > table > tbody > tr > td,
   line-height: 1.25;
   display: table-cell;
   padding: 0.5rem 0;
-  opacity: 0.5;
   font-size: 0.75rem;
 }
 .cbi-value-description abbr {
@@ -2158,18 +2155,14 @@ td > table > tbody > tr > td,
   vertical-align: middle;
   white-space: normal;
   word-wrap: break-word;
-  background-color: #f6f9fc;
+  background-color: var(--cp-bg-2, #0a0f1e);
+  color: var(--cp-text, #e6f7ff);
 }
 .cbi-rowstyle-1 {
   background-color: #f9f9f9;
 }
 .cbi-rowstyle-2 {
   background-color: #eee;
-}
-.cbi-rowstyle-2 .cbi-button-up,
-.cbi-rowstyle-2 .cbi-button-down,
-body:not(.Interfaces) .cbi-rowstyle-2:first-child {
-  background-color: #fff !important;
 }
 .cbi-section-table .cbi-section-table-titles .cbi-section-table-cell {
   width: auto !important;
@@ -2369,12 +2362,6 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
 .cbi-button-apply > ul.preview {
   display: none;
 }
-.cbi-button-apply > ul.preview li {
-  color: #fff;
-}
-.cbi-button-apply > ul:first-child li {
-  color: #fff;
-}
 .cbi-dropdown > .open {
   display: flex;
   align-items: center;
@@ -2455,9 +2442,6 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   margin-top: 0.25rem;
   left: 0;
 }
-.cbi-dropdown[open] > ul.dropdown li {
-  color: #000;
-}
 .cbi-dropdown > ul > li[display],
 .cbi-dropdown[open] > ul.preview,
 .cbi-dropdown[open] > ul.dropdown > li,
@@ -2500,14 +2484,13 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   border-bottom: 0;
 }
 .cbi-dropdown[open] > ul.dropdown > li[unselectable] {
-  opacity: 0.7;
+  opacity: 0.85;
 }
 .cbi-dropdown[open] > ul.dropdown > li > input.create-item-input:first-child:last-child {
   width: 100%;
 }
 .cbi-dropdown[disabled] {
   pointer-events: none;
-  opacity: 0.6;
 }
 .cbi-dropdown .zonebadge {
   width: 100%;
@@ -2616,7 +2599,7 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
 }
 .modal ul li {
   list-style-type: square;
-  color: #808080;
+  color: inherit;
 }
 .modal p {
   word-break: break-word;
@@ -2825,8 +2808,9 @@ td > .ifacebadge,
   display: block;
   padding: 2px;
   text-decoration: none;
-  border: thin solid #0f0;
-  background-color: #cfc;
+  border: thin solid #31895b;
+  background-color: #103827;
+  color: #b7ffd2;
 }
 .uci-change-list del,
 .uci-change-legend-label del {
@@ -2834,8 +2818,9 @@ td > .ifacebadge,
   display: block;
   padding: 2px;
   text-decoration: none;
-  border: thin solid #f00;
-  background-color: #fcc;
+  border: thin solid #bb4769;
+  background-color: #431a2a;
+  color: #ffcbda;
 }
 .uci-change-list var,
 .uci-change-legend-label var {
@@ -2843,8 +2828,9 @@ td > .ifacebadge,
   display: block;
   padding: 2px;
   text-decoration: none;
-  border: thin solid #ccc;
-  background-color: #eee;
+  border: thin solid #466284;
+  background-color: #19263d;
+  color: #e6f7ff;
 }
 .uci-change-list var ins,
 .uci-change-list var del {
@@ -2917,9 +2903,6 @@ td > .ifacebadge,
 }
 .uci-dialog .cbi-section .uci-change-list + .right .btn {
   color: #333;
-}
-.uci-dialog .cbi-section .uci-change-list + .right .cbi-dropdown ul:not(.dropdown) li {
-  color: #fff;
 }
 .uci-dialog .cbi-section .uci-change-list + .right .cbi-button {
   padding: 0.45rem 0.8rem;
@@ -3041,7 +3024,8 @@ span[data-tooltip] .label {
   left: -10000px;
   box-shadow: 0 3px 9px rgba(50, 50, 9, 0), 3px 4px 8px rgba(94, 114, 228, 0.1);
   border-radius: 0.25rem;
-  background: #fff;
+  background: var(--cp-surface-2, #121f33);
+  color: var(--cp-text, #e6f7ff);
   white-space: pre;
   padding: 0.5rem;
   opacity: 0;
@@ -3056,7 +3040,6 @@ span[data-tooltip] .label {
 .zonebadge .cbi-tooltip {
   margin: -1.5rem 0 0 -0.5rem;
   padding: 0.25rem;
-  background: inherit;
 }
 .zonebadge-empty {
   color: #404040;
@@ -3090,7 +3073,13 @@ span[data-tooltip] .label {
   border-radius: 3px;
   background: rgba(18, 31, 51, 0.35);
   border: 1px solid rgba(150, 150, 160, 0.3);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--cp-text-soft, #9fb6c8);
+}
+
+.label.warning,
+.label.success,
+.label.danger {
+  color: #021018 !important;
 }
 label > input[type="checkbox"],
 label > input[type="radio"] {
@@ -3172,7 +3161,7 @@ input[name="nslookup"] {
   top: -0.25rem;
   right: -0.25rem;
   content: attr(data-errors);
-  background-color: var(--red);
+  background-color: #bd1747;
   color: #fff;
   width: 0.875rem;
   height: 0.875rem;
@@ -3264,12 +3253,6 @@ pre.command-output {
   position: absolute;
   top: 2rem;
   left: 0.5rem;
-}
-.cbi-dropdown.cbi-button-positive > ul > li[display="0"] {
-  color: #fff;
-}
-.cbi-dropdown[open] > ul.dropdown > li[selected] {
-  color: #000;
 }
 /* page fix */
 [data-page="admin-system-autoreboot"] #cbi-autoreboot {
@@ -3600,7 +3583,7 @@ pre.command-output {
   height: 100%;
   overflow: hidden;
   text-indent: 5000px;
-  background-color: var(--white);
+  background-color: currentColor;
 }
 [data-page="admin-network-diagnostics"] .cbi-dropdown .open {
   color: var(--white);
@@ -3672,6 +3655,9 @@ pre.command-output {
 [data-page="admin-services-ddns"] #syslog {
   overflow: auto;
   font-size: 12px !important;
+}
+[data-page="admin-services-ddns-go"] em > span[style*="green"] {
+  color: var(--cp-green, #22c55e) !important;
 }
 [data-page="admin-services-ttyd"] .container {
   display: flex;
@@ -3843,6 +3829,46 @@ pre.command-output {
 [data-page^="admin-services-openclash"] select#CORE_VERSION,
 [data-page^="admin-services-openclash"] select#RELEASE_BRANCH {
   width: auto;
+}
+[data-page^="admin-services-openclash"] .oc .action-btn :is(.btn-text, .logo-text, .mihomo-link) {
+  color: inherit !important;
+}
+[data-page^="admin-services-openclash"] .oc .dashboard-btn,
+[data-page^="admin-services-openclash"] .oc.cbi-button.cbi-button-reset:not(:disabled) {
+  background: #075e85 !important;
+  color: #fff !important;
+}
+[data-page^="admin-services-openclash"] .oc .announcement-banner {
+  background: linear-gradient(135deg, #524597, #075e85) !important;
+  color: #fff;
+}
+[data-page^="admin-services-openclash"] .oc .select-popup-status-bar,
+[data-page^="admin-services-openclash"] .config-editor-loading {
+  background: var(--cp-surface-2, #121f33);
+  color: var(--cp-text, #e6f7ff);
+}
+[data-page^="admin-services-openclash"] .oc .select-popup-tip,
+[data-page^="admin-services-openclash"] .oc .myip-footer a,
+[data-page^="admin-services-openclash"] .oix-footer a {
+  opacity: 1;
+}
+[data-page^="admin-services-openclash"] .oc .myip-footer a,
+[data-page^="admin-services-openclash"] .oix-footer a,
+[data-page^="admin-services-openclash"] .oc .select-popup-tip a,
+[data-page^="admin-services-openclash"] .oc .addr-proxy-static {
+  color: #74e5ff;
+}
+[data-page^="admin-services-openclash"] .oc .oc-option-text b {
+  color: #ffb5ec;
+}
+[data-page^="admin-services-openclash"] .cm-editor .cmt-log-timestamp {
+  color: #efbaff !important;
+}
+[data-page^="admin-services-openclash"] .oc .progress_bar_fill {
+  color: #fff;
+  --green-muted: #216746;
+  --peach-muted: #8d501f;
+  --pink-muted: #933451;
 }
 [data-page="admin-vpn-passwall"] h4 {
   background: transparent;
@@ -4422,7 +4448,7 @@ div[style*="display:grid;grid-template-columns:repeat"] .ifacebox .ifacebox-body
   --cp-muted: #19263d;
   --cp-text: #e6f7ff;
   --cp-text-soft: #9fb6c8;
-  --cp-text-muted: #6f879a;
+  --cp-text-muted: #8ca6bb;
   --cp-cyan: #00d4ff;
   --cp-magenta: #ff2bd6;
   --cp-green: #22c55e;
@@ -4644,6 +4670,7 @@ textarea:focus,
 }
 
 .cbi-dropdown[open] > ul.dropdown > li[selected],
+.cbi-dropdown[open] > ul.dropdown > li:hover,
 .cbi-dropdown[open] > ul.dropdown > li.focus {
   background: rgba(0, 212, 255, 0.18) !important;
   color: var(--cp-text) !important;
@@ -4766,7 +4793,8 @@ fieldset[id^="cbi-apply-"],
 #membuff > div > div,
 #conns > div > div,
 #memtotal > div > div {
-  background: linear-gradient(90deg, var(--cp-cyan), var(--cp-green)) !important;
+  /* The white progress label spans both the fill and the track. */
+  background: linear-gradient(90deg, #006987, #08754e) !important;
 }
 
 .ifacebadge,
@@ -5057,8 +5085,9 @@ button[disabled],
 input[disabled],
 select[disabled],
 .cbi-button[disabled],
-.cbi-button-disabled {
-  opacity: 0.62 !important;
+.cbi-button-disabled,
+.cbi-dropdown[disabled] {
+  opacity: 1 !important;
 }
 
 .tabs > li,
@@ -5148,6 +5177,7 @@ select[disabled],
 [data-page="admin-status-realtime-load"] #map svg,
 [data-page="admin-status-realtime-bandwidth"] svg,
 [data-page="admin-status-realtime-wireless"] svg,
+[data-page="admin-status-realtime-connections"] #map svg,
 [data-page="admin-network-wireless"] #channel_graph,
 [data-page="admin-network-wireless"] #channel_graph > svg {
   background: linear-gradient(180deg, rgba(8, 13, 25, 0.98), rgba(5, 7, 13, 0.98)) !important;
@@ -5168,7 +5198,8 @@ select[disabled],
 #map > .cbi-section > svg line,
 [data-page="admin-status-realtime-load"] #map svg line,
 [data-page="admin-status-realtime-bandwidth"] svg line,
-[data-page="admin-status-realtime-wireless"] svg line {
+[data-page="admin-status-realtime-wireless"] svg line,
+[data-page="admin-status-realtime-connections"] #map svg line {
   stroke: rgba(118, 158, 184, 0.28) !important;
   stroke-width: 0.35 !important;
 }
@@ -5177,7 +5208,8 @@ select[disabled],
 #map > .cbi-section > svg text,
 [data-page="admin-status-realtime-load"] #map svg text,
 [data-page="admin-status-realtime-bandwidth"] svg text,
-[data-page="admin-status-realtime-wireless"] svg text {
+[data-page="admin-status-realtime-wireless"] svg text,
+[data-page="admin-status-realtime-connections"] #map svg text {
   fill: var(--cp-text-soft) !important;
   font-weight: 600;
   text-shadow: 0 0 8px rgba(0, 212, 255, 0.32) !important;
@@ -5209,36 +5241,30 @@ select[disabled],
   filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.18));
 }
 
-[data-page^="admin-network-firewall"] .zonebadge,
-[data-page^="admin-network-firewall"] .zone-forwards {
+/* LuCI supplies pastel zone colors in both firewall tables and interface editors. */
+.zonebadge[style*="background-color"]:not(.zonebadge-empty),
+.zonebadge[style*="background-color"]:not(.zonebadge-empty) > :is(strong, em, .ifacebadge) {
+  color: #051018 !important;
+  font-weight: 700;
+}
+
+.zone-forwards > span {
+  color: var(--cp-cyan) !important;
+}
+
+.zonebadge-empty,
+.zonebadge-empty > :is(strong, em) {
   color: var(--cp-text) !important;
 }
 
-[data-page^="admin-network-firewall"] .zonebadge > strong,
-[data-page^="admin-network-firewall"] .zonebadge > em,
-[data-page^="admin-network-firewall"] .zonebadge > span,
-[data-page^="admin-network-firewall"] .zonebadge .ifacebadge,
-[data-page^="admin-network-firewall"] .zone-forwards strong,
-[data-page^="admin-network-firewall"] .zone-forwards em,
-[data-page^="admin-network-firewall"] .zone-forwards span {
-  color: #051018 !important;
-  font-weight: 700;
-  text-shadow: 0 1px rgba(255, 255, 255, 0.32);
-}
-
-[data-page^="admin-network-firewall"] .zonebadge-empty,
-[data-page^="admin-network-firewall"] .zonebadge-empty strong,
-[data-page^="admin-network-firewall"] .zonebadge-empty em,
-[data-page^="admin-network-firewall"] .zone-forwards .zone-dest .zonebadge-empty,
-[data-page^="admin-network-firewall"] .zone-forwards .zone-dest .zonebadge-empty * {
-  color: #e6f7ff !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
-}
-
-[data-page^="admin-network-firewall"] .zonebadge-empty {
+.zonebadge-empty {
   background:
     repeating-linear-gradient(45deg, rgba(130, 146, 166, 0.34), rgba(130, 146, 166, 0.34) 5px, rgba(5, 7, 13, 0.46) 5px, rgba(5, 7, 13, 0.46) 10px) !important;
   border: 1px solid rgba(148, 163, 184, 0.34) !important;
+}
+
+[data-page="admin-network-network"] .ifacebadge > span:is([style*="opacity:.5"], [style*="opacity: 0.5"]) {
+  opacity: 0.8 !important;
 }
 
 header .fill .status span[data-indicator="poll-status"][data-style="inactive"],
