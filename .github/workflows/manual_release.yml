@@ -54,7 +54,8 @@ jobs:
 
   build:
     name: Build ${{ matrix.series }} (${{ matrix.package_ext }})
-    runs-on: ubuntu-latest
+    # OpenWrt 24.10.0 checks for GNU install, which fails on Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     needs: metadata
     strategy:
       fail-fast: false
